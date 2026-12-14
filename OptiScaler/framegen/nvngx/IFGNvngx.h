@@ -24,6 +24,22 @@ class IFGNvngx
     virtual bool isVulkanAvailable() = 0;
     virtual feature_version extraVersion() { return {}; }; // extra version the provider may want to report
 
+    // Whether the provider takes the DLSSG.DispatchFlags of DLSS Enabler's frame generation: antighosting, HUD handling
+    // and debug views
+    virtual bool supportsDispatchFlags() { return false; }
+
+    // Whether the provider reports FrameInterpolation.SupportsInterpolationTime: FrameInterpolation.InterpolationTime
+    // in (0, 1) then places a generated frame instead of MultiFrameIndex / (MultiFrameCount + 1)
+    virtual bool supportsInterpolationTime() { return false; }
+
+    // Whether the provider fills the DLSSG outputs on D3D12 with a command list of its own, which runs after the one
+    // the evaluate got. What is recorded into that one after the evaluate can't read or change the outputs then
+    virtual bool dx12OutputsWrittenLater() { return false; }
+
+    // Layout the provider reads DLSSG.Depth, MVecs and HUDLess in on Vulkan. Streamline hands them over as copy
+    // destinations.
+    virtual VkImageLayout vkInputLayout() { return VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL; }
+
     // D3D12
     virtual NVSDK_NGX_Result D3D12_Init(unsigned long long InApplicationId, const wchar_t* InApplicationDataPath,
                                         ID3D12Device* InDevice, const NVSDK_NGX_FeatureCommonInfo* InFeatureInfo,

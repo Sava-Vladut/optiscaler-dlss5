@@ -8,7 +8,8 @@
 
 A fork of [OptiScaler](https://github.com/optiscaler/OptiScaler), built on Dagherbou's
 [OptiScaler_DLSSNR](https://github.com/Dagherbou/OptiScaler_DLSSNR), that runs DLSS 5 Neural Rendering
-for a fraction of its usual cost and with less flicker. OptiScaler base: `master` as of 6 October 2026.
+for a fraction of its usual cost and with less flicker. OptiScaler base: `master` as of 13 December 2026
+(`c8603e54`, 460 commits past the 6 October base the 1.3.0 release was built on).
 
 NVIDIA's model (`nvngx_dlssnr.dll`) is not included.
 
